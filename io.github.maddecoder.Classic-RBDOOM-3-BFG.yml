@@ -16,7 +16,6 @@ finish-args:
 - --socket=fallback-x11
 - --share=ipc
 - --share=network
-- --socket=pulseaudio
 - --filesystem=~/.var/app/com.valvesoftware.Steam:ro
 - --filesystem=~/.var/app/net.lutris.Lutris:ro
 - --filesystem=~/.var/app/com.heroicgameslauncher.hgl:ro
@@ -59,8 +58,8 @@ modules:
   sources:
   - type: git
     url: https://github.com/FFmpeg/FFmpeg.git
-    tag: n8.1.2
-    commit: 38b88335f99e76ed89ff3c93f877fdefce736c13
+    tag: n9.1
+    commit: 74e4393595cf2b5857f0da925c4e0dd74ea306e5
 - name: OpenAL-Soft
   buildsystem: cmake-ninja
   no-autogen: true
@@ -69,8 +68,8 @@ modules:
   sources:
   - type: git
     url: https://github.com/kcat/openal-soft.git
-    tag: "1.25.1"
-    commit: c41d64c6a35f6174bf4a27010aeac52a8d3bb2c6
+    tag: "1.25.2"
+    commit: b2c48f7718ef3fcf67921a8b6534c4914e328970
 - name: SDL3-with-patch
   buildsystem: cmake-ninja
   no-autogen: true
@@ -79,20 +78,10 @@ modules:
   sources:
   - type: git
     url: https://github.com/libsdl-org/SDL
-    tag: "release-3.4.12"
-    commit: f87239e71e42da91ca317a12eefb82cfbf3393eb
+    tag: "preview-3.5.2"
+    commit: 280c04af1645d52b49c59f16d0bf767f5c015a93
   - type: patch
-    path: linux_impulse_triggers.patch
-- name: Zlib
-  buildsystem: cmake-ninja
-  no-autogen: true
-  config-opts:
-   - -DCMAKE_BUILD_TYPE=Release
-  sources:
-  - type: git
-    url: https://github.com/madler/zlib.git
-    tag: "v1.3.2"
-    commit: da607da739fa6047df13e66a2af6b8bec7c2a498
+    path: linux_trigger_rumble_3.5.patch
 
 - name: dotnet
   buildsystem: simple
@@ -137,16 +126,17 @@ modules:
    - -DOPENAL_VERSION_STRING=1.25.1
    - -DUSE_SYSTEM_LIBPNG=false
    - -DUSE_SYSTEM_RAPIDJSON=false
+   - -DUSE_SYSTEM_ZLIB=false
+   - -DUSE_STD_EXP=false
    - -DUSE_OPENXR=OFF
    - -DIGNORE_IMPORTED_CONFIG=ON
   sources:
   - type: git
     url: https://github.com/MadDeCoDeR/Classic-RBDOOM-3-BFG.git
-    tag: "v1.4.4"
-    commit: e86debfcf14542c22feeee91f1729474f61c01f5
+    tag: "nightly-2026-12-27-23-07-1798412853"
+    commit: eb025ecc3000b8808e5ad3025a80479223186b85
     disable-submodules: true
   modules:
-    - shared-modules/glew/glew.json
     - shared-modules/glu/glu-9.json
   build-commands:
     - install -Dm 755 DoomBFA /app/bin/DoomBFA
