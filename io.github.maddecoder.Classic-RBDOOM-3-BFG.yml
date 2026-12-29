@@ -133,8 +133,8 @@ modules:
   sources:
   - type: git
     url: https://github.com/MadDeCoDeR/Classic-RBDOOM-3-BFG.git
-    tag: "nightly-2026-12-27-23-07-1798412853"
-    commit: eb025ecc3000b8808e5ad3025a80479223186b85
+    tag: "v1.4.5"
+    commit: 3d3d15e3b04bdc37d43ad29399270daac58dd0c2
     disable-submodules: true
   modules:
     - shared-modules/glu/glu-9.json

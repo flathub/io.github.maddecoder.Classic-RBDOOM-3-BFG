@@ -49,6 +49,50 @@
   </screenshots>
 
   <releases>
+    <release version="1.4.5" date="2026-12-29">
+      <description translate="no">
+        <p>Classic DOOM</p>
+          <ul>
+            <li>Fix issue when loading png and jpeg images</li>
+            <li>Fix memory issues with img2lmp cache</li>
+            <li>Fix issue overriding the original Ultimate DOOM epidsodes with EXPINFO</li>
+            <li>Add support for XWINTER script files</li>
+            <li>Add minor optimization for Freelook</li>
+            <li>Use D3's local client number when retrieving input for single player</li>
+          </ul>
+        <p>DOOM 3</p>
+          <ul>
+            <li>Fixed issue with menu navigation when there are hidden menu options</li>
+            <li>Fix issue with subtitle folder detection</li>
+            <li>Increase max FOV to 130</li>
+          </ul>
+        <p>Engine</p>
+          <ul>
+            <li>Fix issue with missing Win32 binding retrieval on SDL and Update OpenXR depedency</li>
+            <li>Code clean up on sdl_glimp</li>
+            <li>Fix Fullscreen approximate resolution detection</li>
+						<li>Enable Serialization Sanitizing</li>
+						<li>Fix issue with OpenXR and Linux</li>
+						<li>Improve compatibility with OpenGL 3.2</li>
+						<li>Retrieve CPU vendor id and name (OS specific)</li>
+						<li>Make sdl_glimp pixel format selection simpler</li>
+						<li>Update to stdC++23 and replace addr2line with std::stacktrace on Linux</li>
+						<li>Show Full OpenGL Version string on Logs</li>
+						<li>Round up refresh rates when retrieved by the system (for example 59.997Hz becomes 60Hz)</li>
+						<li>Skip imidiate mode debug tools when OpenGL core profile is active (They are no longer available on core profile)</li>
+						<li>Simplify and improve mouse grab logic and allow Classic DOOM to also release the mouse</li>
+						<li>Clean up SDL events and make mouse movement events to be more similar to the old Windows implementation</li>
+						<li>Fixed Sys_QueEvent overflow warnings</li>
+						<li>Fix issue where already connected controllers are not recognezed</li>
+						<li>Add controller button shortcut in order to switch between controllers (Press and hold SELECT and then press DPAD UP or DPAD DOWN)</li>
+						<li>Update vcpkg depedencies with SDL 3.5.2 preview (Also start using GameInput on Windows (GameInput installation is required))</li>
+          </ul>
+        <p>Flatpak</p>
+          <ul>
+            <li>Remove pulseaudio permission, from now on it will use ONLY pipewire</li>
+          </ul>
+      </description>
+    </release>
     <release version="1.4.4" date="2026-10-31">
       <description translate="no">
         <p>Classic DOOM</p>
